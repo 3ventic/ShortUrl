@@ -1,14 +1,22 @@
-FROM node:lts
+FROM golang:1.27-alpine AS builder
 
 WORKDIR /app
 
-COPY server.js .
-COPY package.json .
-COPY package-lock.json .
+COPY go.mod go.sum ./
+RUN go mod download
+
+COPY main.go ./
+RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o shorturl .
+
+FROM alpine:latest
+
+WORKDIR /app
+
+COPY --from=builder /app/shorturl .
 COPY LICENSE .
 
-RUN npm ci
+ENV DATA_PATH="/data/"
 
-ENV DATA_PATH "/data/"
+EXPOSE 8000
 
-CMD ["node", "server.js"]
+CMD ["./shorturl"]

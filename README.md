@@ -6,15 +6,13 @@ For easy use with [ShareX](https://getsharex.com/)
 ### Docker
 
 - Create config.js using the sample
-- Mount /data folder when running `3ventic/ShortUrl:latest` for data persistence
+- Mount /data folder when running `3ventic/sharex-short-url:latest` for data persistence
 
 ### System
 
 - Clone repo
-- Copy config.sample.js to config.js
-- Edit config.js
-- `npm install`
-- `node server`
+- `go build -o shorturl`
+- `env SECRET="super secret passphrase" DATA_PATH=/path/to/data BASE_URL=https://link.example.com PORT=8000 ./shorturl`
 
 ## ShareX example
 
@@ -27,7 +25,7 @@ Edit & import (in whatever order) to ShareX custom uploaders after installing.
   "RequestURL": "https://link.example.com/new",
   "FileFormName": "",
   "Arguments": {
-    "secret": "super secret passphrase from config.js",
+    "secret": "super secret passphrase from env",
     "target": "$input$"
   },
   "Headers": {},
@@ -38,3 +36,7 @@ Edit & import (in whatever order) to ShareX custom uploaders after installing.
   "DeletionURL": ""
 }
 ```
+
+## Fish shell
+
+See [shorten.fish](shorten.fish).
