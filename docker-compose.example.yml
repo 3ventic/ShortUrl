@@ -1,0 +1,18 @@
+services:
+  shorturl:
+    container_name: shorturl
+    image: 3ventic/sharex-short-url:latest
+    ports:
+      - '8000:8000'
+    environment:
+      # Recommend placing behind a reverse proxy instead of directly exposing on the internet.
+      # Change BASE_URL to your domain name.
+      - 'BASE_URL=http://link.example.com:8000/s/'
+      - 'PORT=8000'
+      - 'SECRET=super secret passphrase'
+    volumes:
+      - './data:/data'
+    dns:
+      - 1.1.1.1
+      - 1.0.0.1
+    restart: unless-stopped

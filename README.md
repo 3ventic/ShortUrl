@@ -5,8 +5,7 @@ For easy use with [ShareX](https://getsharex.com/)
 
 ### Docker
 
-- Create config.js using the sample
-- Mount /data folder when running `3ventic/sharex-short-url:latest` for data persistence
+Available on docker hub as [3ventic/sharex-short-url](https://hub.docker.com/r/3ventic/sharex-short-url). See [docker-compose.example.yml](docker-compose.example.yml) for an example setup.
 
 ### System
 
